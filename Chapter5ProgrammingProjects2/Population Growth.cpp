@@ -1,22 +1,26 @@
 #include <iostream>
+#include <random>
 using namespace std;
 
 int main() {
-    cout << "Pattern A\n";
-    for (int i = 1; i <= 10; i++) {
-        for (int j = 1; j <= i; j++) {
-            cout << "+";
-        }
-        cout << endl;
-    }
+    random_device engine;
+    uniform_int_distribution<int> randomNum(1, 100);
 
-    cout << "\nPattern B\n";
-    for (int i = 10; i >= 1; i--) {
-        for (int j = 1; j <= i; j++) {
-            cout << "+";
-        }
-        cout << endl;
-    }
+    int number = randomNum(engine);
+    int guess, tries = 0;
+
+    cout << "Guess the number (1-100): ";
+
+    do {
+        cin >> guess;
+        tries++;
+        if (guess > number)
+            cout << "Too high, try again: ";
+        else if (guess < number)
+            cout << "Too low, try again: ";
+    } while (guess != number);
+
+    cout << "Correct! You guessed it in " << tries << " tries.\n";
 
     return 0;
 }
