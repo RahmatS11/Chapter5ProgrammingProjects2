@@ -25,7 +25,7 @@ int main() {
         cin >> days;
     }
 
-    cout << "\nDay\tPopulation\n";
+    cout << "\nDay\tPopulation\n";   
     cout << "-----------------\n";
 
     double population = startOrganisms;
