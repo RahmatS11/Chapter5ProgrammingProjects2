@@ -1,38 +1,43 @@
 #include <iostream>
+#include <fstream>
+#include <string>
 using namespace std;
 
 int main() {
-    double startOrganisms, dailyIncrease, days;
+    // Replace this path with the full path to your LineUp.txt
+    ifstream inputFile("C:\\Users\\omids\\Desktop\\LineUp.txt");
 
-    cout << "Enter the starting number of organisms (min 2): ";
-    cin >> startOrganisms;
-    while (startOrganisms < 2) {
-        cout << "Invalid. Enter 2 or more: ";
-        cin >> startOrganisms;
+    // Check if the file opened successfully
+    if (!inputFile) {
+        cout << "Could not open LineUp.txt" << endl;
+        return 1; // exit program if file not found
     }
 
-    cout << "Enter the average daily increase (as %): ";
-    cin >> dailyIncrease;
-    while (dailyIncrease < 0) {
-        cout << "Invalid. Enter a positive number: ";
-        cin >> dailyIncrease;
+    string name;
+    string first;  // Alphabetically first student
+    string last;   // Alphabetically last student
+    int count = 0;
+
+    // Read the first name to initialize first and last
+    if (inputFile >> name) {
+        first = name;
+        last = name;
+        count = 1;
     }
 
-    cout << "Enter number of days they will multiply: ";
-    cin >> days;
-    while (days < 1) {
-        cout << "Invalid. Enter 1 or more: ";
-        cin >> days;
+    // Read the rest of the names
+    while (inputFile >> name) {
+        count++;
+        if (name < first) first = name; // Update first if name comes earlier alphabetically
+        if (name > last) last = name;   // Update last if name comes later alphabetically
     }
 
-    cout << "\nDay\tPopulation\n";   
-    cout << "-----------------\n";
+    inputFile.close();
 
-    double population = startOrganisms;
-    for (int i = 1; i <= days; i++) {
-        cout << i << "\t" << population << endl;
-        population += (population * dailyIncrease / 100);
-    }
+    // Output the results
+    cout << "Number of students: " << count << endl;
+    cout << "Student at the front of the line: " << first << endl;
+    cout << "Student at the end of the line: " << last << endl;
 
     return 0;
 }
